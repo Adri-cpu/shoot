@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="shoot" />
+  <meta name="theme-color" content="#F5F5F4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)" />
+  <title>shoot</title>
+
+  <link rel="manifest" href="./manifest.json?v=1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1" />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+
+  <!-- EN-TÊTE & FILTRES -->
+  <header class="top-chrome">
+    <div class="chrome-inner">
+      <div class="brand-bar">
+        <div class="brand-left">
+          <img src="./favicon.svg?v=1" alt="" class="brand-mark" width="28" height="28" />
+          <h1 class="brand-wordmark">shoot</h1>
+          <span id="header-sync-dot" class="sync-indicator-dot" title="Synchronisation GitHub"></span>
+          <span id="header-summary" class="header-summary">0 tournage</span>
+        </div>
+
+        <div class="brand-actions">
+          <button type="button" id="btn-header-add" class="btn-new-desktop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Nouvelle fiche</span>
+          </button>
+          <button type="button" id="btn-open-settings" class="gear-btn" title="Réglages" aria-label="Réglages">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="search-input" autocomplete="off" placeholder="Client, sous-titre, rôle, note…" />
+          <button type="button" id="btn-clear-search" class="search-clear-btn hidden" aria-label="Effacer la recherche">✕</button>
+        </div>
+
+        <div class="filters-strip">
+          <select id="filter-year" class="chip-select" aria-label="Filtrer par année">
+            <option value="">Toutes années</option>
+          </select>
+
+          <select id="filter-role" class="chip-select" aria-label="Filtrer par rôle">
+            <option value="">Tous rôles</option>
+          </select>
+
+          <select id="filter-final" class="chip-select" aria-label="Filtrer par produit final">
+            <option value="">Master : Tous</option>
+            <option value="missing">À récupérer</option>
+            <option value="saved">Master récupéré</option>
+          </select>
+
+          <select id="filter-bts" class="chip-select" aria-label="Filtrer par photos BTS">
+            <option value="">BTS : Tous</option>
+            <option value="yes">BTS : Oui</option>
+            <option value="no">BTS : Non</option>
+          </select>
+
+          <select id="filter-type" class="chip-select" aria-label="Filtrer par type">
+            <option value="">Tout afficher</option>
+            <option value="shoot">Tournages seuls</option>
+            <option value="alt">Hors tournage</option>
+          </select>
+
+          <button type="button" id="btn-sort-order" class="chip-btn" title="Inverser l'ordre chronologique">
+            Récents ↓
+          </button>
+
+          <button type="button" id="btn-reset-filters" class="chip-reset hidden" type="button">
+            ✕ Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main id="entries-container" class="main-wrap"></main>
+
+  <!-- BOUTON FLOTTANT (+) MOBILE -->
+  <button type="button" id="btn-fab-add" class="fab-add" aria-label="Nouvelle fiche" title="Nouvelle fiche">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+
+  <!-- MODALE : AJOUTER / MODIFIER UNE FICHE -->
+  <div id="modal-entry" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-entry-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="modal-entry-title">Nouvelle fiche</h2>
+        <button type="button" id="btn-close-entry-modal" class="icon-close-btn" aria-label="Fermer">✕</button>
+      </header>
+
+      <form id="form-entry" class="modal-body">
+        <div class="form-group">
+          <label for="entry-client">Client <span class="req">*</span></label>
+          <input type="text" id="entry-client" class="text-input" required autocomplete="off" placeholder="Ex : Korg, Gucci, Zeiss…" />
+        </div>
+
+        <div class="form-group">
+          <label for="entry-subtitle">Sous-titre <small>(optionnel)</small></label>
+          <input type="text" id="entry-subtitle" class="text-input" autocomplete="off" placeholder="Ex : Kochi whales, Pub TV, Angle check…" />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <span class="group-label">Date <span id="interval-days-badge" class="field-hint"></span></span>
+            <label class="inline-switch">
+              <input type="checkbox" id="entry-is-interval" />
+              <span>Plusieurs jours</span>
+            </label>
+          </div>
+
+          <div id="date-grid" class="date-grid">
+            <div class="date-col">
+              <span id="label-start-date" class="sub-label">Jour</span>
+              <input type="date" id="entry-start-date" class="text-input" required />
+            </div>
+            <div id="end-date-wrap" class="date-col hidden">
+              <span class="sub-label">Au</span>
+              <input type="date" id="entry-end-date" class="text-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="group-label">Rôle(s) <small>(pastilles cumulables)</small></span>
+          <div id="roles-pills-wrap" class="roles-pills"></div>
+          <div class="add-role-row">
+            <input type="text" id="new-role-input" class="text-input" autocomplete="off" placeholder="Créer un rôle (ex : Chef op, Cadreur, Monteur…)" />
+            <button type="button" id="btn-add-role" class="secondary-btn">+ Ajouter</button>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="form-group">
+            <span class="group-label">Photos BTS</span>
+            <div class="segmented" id="seg-bts">
+              <button type="button" data-val="no" class="seg-btn active">Non</button>
+              <button type="button" data-val="yes" class="seg-btn">Oui</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">Produit final récupéré</span>
+            <div class="segmented" id="seg-final">
+              <button type="button" data-val="no" class="seg-btn active">Non</button>
+              <button type="button" data-val="yes" class="seg-btn">Oui</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="checkbox-card">
+          <input type="checkbox" id="entry-is-alternative" />
+          <div class="checkbox-card-text">
+            <strong>Événement hors tournage</strong>
+            <small>Repérage, training, préparation… apparaît dans la liste avec une mention dédiée</small>
+          </div>
+        </label>
+
+        <div class="form-group">
+          <label for="entry-note">Note <small>(optionnel)</small></label>
+          <textarea id="entry-note" class="textarea-input" rows="3" placeholder="Disque dur où est stocké le master, lien du post, remarques…"></textarea>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" id="btn-delete-entry" class="danger-btn hidden">Supprimer</button>
+          <div class="footer-right">
+            <button type="button" id="btn-cancel-entry" class="secondary-btn">Annuler</button>
+            <button type="submit" class="primary-btn">Enregistrer</button>
+          </div>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE : RÉGLAGES -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="modal-settings-title">Réglages</h2>
+        <button type="button" id="btn-close-settings-modal" class="icon-close-btn" aria-label="Fermer">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <!-- 1. Synchronisation GitHub Gist Secret -->
+        <section class="settings-card">
+          <div class="settings-card-head">
+            <h3>Synchronisation GitHub</h3>
+            <span class="gist-pill">
+              <span id="settings-sync-dot" class="settings-sync-dot"></span>
+              <span>Gist secret</span>
+            </span>
+          </div>
+
+          <div id="gh-setup-state" class="form-group">
+            <input type="password" id="gh-token" class="text-input" autocomplete="off" placeholder="Token GitHub (ghp_...)" />
+            <div class="settings-actions-row">
+              <button type="button" id="btn-save-sync" class="primary-btn">Enregistrer &amp; Synchroniser</button>
+            </div>
+          </div>
+
+          <div id="gh-connected-state" class="hidden">
+            <div class="sync-connected-row">
+              <button type="button" id="btn-sync-now" class="primary-btn">Synchroniser maintenant</button>
+              <button type="button" id="btn-clear-token" class="discreet-link-btn">Changer le token</button>
+            </div>
+            <p id="settings-sync-subtitle" class="field-hint"></p>
+          </div>
+
+          <p id="sync-status-msg" class="status-msg"></p>
+        </section>
+
+        <!-- 2. Gestion des rôles personnalisés -->
+        <section class="settings-card">
+          <div class="settings-card-head">
+            <h3>Rôles personnalisés</h3>
+          </div>
+          <p class="field-hint">Touche un rôle pour l'archiver lors des prochaines saisies (il reste conservé sur tes anciennes fiches).</p>
+          <div id="settings-roles-list" class="roles-pills"></div>
+        </section>
+
+        <!-- 3. Aperçu & Statistiques (replié par défaut) -->
+        <details id="settings-stats-drawer" class="settings-card stats-drawer">
+          <summary>
+            <span>Aperçu &amp; statistiques</span>
+            <span class="stats-chevron">▼</span>
+          </summary>
+          <div id="stats-content" class="stats-body"></div>
+        </details>
+
+        <!-- 4. Import / Export JSON & CSV -->
+        <section class="settings-card">
+          <h3>Données</h3>
+          <div class="settings-actions-row">
+            <label class="file-upload-btn">
+              Importer JSON
+              <input type="file" id="input-import-json" accept=".json,application/json" hidden />
+            </label>
+            <button type="button" id="btn-export-json" class="secondary-btn">Exporter JSON</button>
+            <button type="button" id="btn-export-csv" class="secondary-btn">Exporter CSV</button>
+          </div>
+          <p id="import-status-msg" class="status-msg"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js?v=1"></script>
+</body>
+</html>
